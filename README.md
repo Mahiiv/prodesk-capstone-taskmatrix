@@ -179,7 +179,7 @@ Add these in `server/.env` and in the Render dashboard:
 
 ### Live links
 - Backend: https://taskmatrix-api.onrender.com
-- Frontend: PASTE YOUR VERCEL LINK HERE
+- Frontend: https://prodesk-capstone-taskmatrix-phi.vercel.app/
 ---
 
 ## Other Files
@@ -188,3 +188,15 @@ Add these in `server/.env` and in the Render dashboard:
 - `client/` - React (Vite) frontend
 - `Prompts.md` - AI prompts I used (planning and Sprint 14)
 - `erd.png` - database diagram
+
+## Sprint 17: Production Deployment (Track B)
+
+- Kept the existing Render backend and Vercel frontend.
+- Checked the backend start script (`npm start`) and frontend build script (`npm run build`).
+- Restricted CORS in server.js to the live Vercel frontend. Other browser origins receive 403; requests without an Origin header are still allowed.
+- Verified VITE_API_URL exists in Vercel production and preview settings (value not inspected).
+- Previous sprint notes document Atlas network access and Render environment setup. Current Render deployment, Atlas settings and live authentication/CRUD persistence still need verification.
+
+Live frontend: https://prodesk-capstone-taskmatrix-phi.vercel.app/
+
+Backend: https://taskmatrix-api.onrender.com/
