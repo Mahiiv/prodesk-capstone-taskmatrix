@@ -200,3 +200,12 @@ I asked for a server side AI route. It gave me POST /api/ai/suggest, which takes
 - why the AI key must stay on the server
 - Zod checks the data first so mongo never sees bad data
 - a CastError happens when the id is not a real mongo id
+
+
+## Sprint 17: Production Deployment (Track B)
+
+Prompt: Asked ChatGPT to review previous sprints and complete the production deployment using the existing GitHub and Vercel connections.
+
+Result: Reviewed previous deployment history, checked build/start scripts and restricted CORS to the production frontend. Kept the existing architecture and updated README with deployment links and pending QA.
+
+Still to verify: Render redeployment, Atlas network settings, live login and task persistence. Record the demo after these checks pass.
