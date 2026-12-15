@@ -148,6 +148,38 @@ Frontend:
 3. Make a `.env` file with `VITE_API_URL=http://localhost:5000`
 4. `npm run dev`
 
+## Sprint 16: Backend Hardening and AI Route (Track B)
+
+### What was added
+- Zod validation on register, login, create task and update task. Bad data is blocked before it reaches MongoDB.
+- try/catch and .catch() on every route, so errors dont crash the server
+- Same error format everywhere: `{ "success": false, "message": "..." }`
+- 400 for bad data or a bad id, 401 for a missing or bad token, 403 for not your task, 404 for not found, 500 for server errors
+- New AI route that suggests sub-steps for a task, using Gemini on the server
+
+### AI route
+`POST /api/ai/suggest` (needs a login token)
+
+Send:
+```json
+{ "title": "Plan a birthday party" }
+```
+
+Get back:
+```json
+{ "success": true, "steps": ["step one", "step two", "step three"] }
+```
+
+The Gemini key is only on the server (`GEMINI_API_KEY`), the React app never sees it.
+
+### Environment variables
+Add these in `server/.env` and in the Render dashboard:
+- `GEMINI_API_KEY`
+- plus the ones from earlier sprints (`MONGO_URI`, `JWT_SECRET`)
+
+### Live links
+- Backend: https://taskmatrix-api.onrender.com
+- Frontend: PASTE YOUR VERCEL LINK HERE
 ---
 
 ## Other Files
