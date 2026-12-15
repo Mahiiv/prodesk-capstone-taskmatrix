@@ -169,3 +169,34 @@ Track: B (Fullstack) - Phase 1 and Phase 2 only
 - Ownership check: compare the task's `authorId` with the userId inside the token. The server decides who owns it, never the client.
 - Optimistic UI: update the screen first, then tell the server, and put the task back if the server says no.
 - Vite env variables must start with `VITE_` to reach the browser.
+
+## Sprint 16: The Polish & The AI Injection (Track B)
+
+### Prompt 1: understanding the sprint
+I pasted the sprint 16 brief and asked the AI to explain it in plain language first. It explained the code freeze and what Phase 1, 2 and 3 of Track B mean.
+
+### Prompt 2: Phase 1, error handling and validation
+I asked for step by step help adding Zod validation and try/catch error handling to my routes. I gave it my real auth.js and tasks.js so the code matched my project. It gave me:
+- Zod schemas for register, login and tasks, checked before anything goes to mongo
+- the same error shape everywhere: { success: false, message: "..." }
+- 400 for bad data and bad ids (CastError), 404 for not found, 500 for server errors
+- a 404 handler and an error handler at the bottom of server.js
+I tested it in PowerShell with bad data (empty title, bad email, broken id) and it blocked all of them.
+
+### Prompt 3: Phase 2, the AI route
+I asked for a server side AI route. It gave me POST /api/ai/suggest, which takes a task title and sends back 3 to 5 sub-steps.
+- the Gemini key is only in server/.env and on Render, never in the React code
+- I used @google/genai instead of @google/generative-ai because the old one is deprecated
+- the system prompt tells Gemini to answer only with JSON, then the server does JSON.parse and checks that steps is an array
+- only logged in users can use the route (token check)
+
+### What I checked myself
+- .env is in .gitignore and is not on GitHub
+- added GEMINI_API_KEY in the Render environment variables
+- tested the live route on Render, and the bad payload gets blocked with a 400
+- the app on Vercel still works (add, edit, delete tasks)
+
+### What I learned
+- why the AI key must stay on the server
+- Zod checks the data first so mongo never sees bad data
+- a CastError happens when the id is not a real mongo id
