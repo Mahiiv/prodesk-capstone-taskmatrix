@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 var API = import.meta.env.VITE_API_URL;
 
 function Login() {
@@ -44,6 +44,7 @@ function Login() {
         <button type="submit">Login</button>
       </form>
       <p>{message}</p>
+      <p>Don't have an account? <Link to="/register">Register here</Link></p>
     </div>
   );
 }
