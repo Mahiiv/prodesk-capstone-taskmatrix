@@ -6,6 +6,17 @@ A project management app for small software teams, kind of like a mini Jira/Asan
 
 ---
 
+## How to Access TaskMatrix
+
+1. Open the [live application](https://prodesk-capstone-taskmatrix-phi.vercel.app/).
+2. New users: [Register here](https://prodesk-capstone-taskmatrix-phi.vercel.app/register) with your name, email and a password of your choice.
+3. Existing users: [Log in here](https://prodesk-capstone-taskmatrix-phi.vercel.app/login).
+4. After logging in, create, edit and delete tasks from your dashboard.
+
+No shared login credentials are required. The first request may take up to a minute while the Render backend wakes up.
+
+---
+
 ## Designated Track
 
 **Fullstack**
