@@ -10,7 +10,16 @@ var authRoutes = require('./routes/auth');
 var aiRoutes = require("./routes/ai");
 
 var app = express();
-app.use(cors());
+// only allow requests from the live frontend in production
+var frontendUrl = 'https://prodesk-capstone-taskmatrix-phi.vercel.app';
+app.use(cors({
+  origin: function (origin, callback) {
+    if (!origin || origin === frontendUrl) return callback(null, true);
+    var err = new Error('Origin not allowed');
+    err.status = 403;
+    callback(err);
+  }
+}));
 app.use(express.json());
 app.use('/api/auth', authRoutes);
 var taskRoutes = require("./routes/tasks");
@@ -24,7 +33,7 @@ mongoose.connect(process.env.MONGO_URI).then(function () {
   console.log('mongodb connected');
   // if a route forgets try/catch, this catches it so server doesnt crash
 app.use(function (err, req, res, next) {
-  res.status(500).json({ success: false, message: "Server error" });
+  res.status(err.status === 403 ? 403 : 500).json({ success: false, message: err.status === 403 ? "Origin not allowed" : "Server error" });
 });
 
 // no route matched
